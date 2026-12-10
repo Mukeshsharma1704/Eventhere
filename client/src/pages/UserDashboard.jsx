@@ -9,14 +9,23 @@ import {
     FaMoneyBillWave,
     FaClock,
     FaCompass,
-    FaArrowRight
+    FaArrowRight,
+    FaExclamationTriangle
 } from 'react-icons/fa';
+
+const formatDate = (value) => {
+    if (!value) return 'N/A';
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? 'N/A' : parsed.toLocaleDateString();
+};
 
 const UserDashboard = () => {
     const { user } = useContext(AuthContext);
     const navigate = useNavigate();
     const [bookings, setBookings] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [bookingToCancel, setBookingToCancel] = useState(null);
+    const [cancelling, setCancelling] = useState(false);
 
     useEffect(() => {
         if (!user) {
@@ -37,26 +46,29 @@ const UserDashboard = () => {
         }
     };
 
-    const cancelBooking = async (id) => {
-        if (window.confirm('Are you sure you want to cancel this booking request?')) {
-            try {
-                await api.delete(`/booking/${id}`);
-                fetchBookings();
-            } catch (error) {
-                alert(error.response?.data?.message || 'Error cancelling booking');
-            }
+    const confirmCancelBooking = async () => {
+        if (!bookingToCancel) return;
+        setCancelling(true);
+        try {
+            await api.delete(`/booking/${bookingToCancel}`);
+            setBookingToCancel(null);
+            await fetchBookings();
+        } catch (error) {
+            alert(error.response?.data?.message || 'Error cancelling booking');
+        } finally {
+            setCancelling(false);
         }
     };
 
     if (loading) {
         return (
             <div className="relative z-10 max-w-6xl mx-auto space-y-6 animate-pulse">
-                <div className="h-36 rounded-3xl bg-white/5 backdrop-blur-2xl border border-white/15"></div>
+                <div className="h-36 rounded-3xl bg-white/5 sm:backdrop-blur-2xl border border-white/15"></div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[1, 2, 3].map((n) => (
                         <div
                             key={n}
-                            className="h-64 rounded-2xl bg-white/5 backdrop-blur-2xl border border-white/15"
+                            className="h-64 rounded-2xl bg-white/5 sm:backdrop-blur-2xl border border-white/15"
                         ></div>
                     ))}
                 </div>
@@ -65,27 +77,27 @@ const UserDashboard = () => {
     }
 
     return (
-        <div className="relative flex flex-col min-h-screen pb-12">
+        <div className="relative flex flex-col min-h-screen pb-12 overflow-x-clip bg-[#06070e]">
             <style>{`
                 @keyframes orbitOne {
-                    0% { transform: translate(0vw, 0vh) scale(1) rotate(0deg); }
-                    33% { transform: translate(24vw, 16vh) scale(1.15) rotate(120deg); }
-                    66% { transform: translate(-12vw, 28vh) scale(0.92) rotate(240deg); }
-                    100% { transform: translate(0vw, 0vh) scale(1) rotate(360deg); }
+                    0% { transform: translate3d(0vw, 0vh, 0) scale(1) rotate(0deg); }
+                    33% { transform: translate3d(24vw, 16vh, 0) scale(1.15) rotate(120deg); }
+                    66% { transform: translate3d(-12vw, 28vh, 0) scale(0.92) rotate(240deg); }
+                    100% { transform: translate3d(0vw, 0vh, 0) scale(1) rotate(360deg); }
                 }
                 @keyframes orbitTwo {
-                    0% { transform: translate(0vw, 0vh) scale(1.05) rotate(0deg); }
-                    33% { transform: translate(-24vw, 18vh) scale(0.9) rotate(-120deg); }
-                    66% { transform: translate(14vw, -18vh) scale(1.18) rotate(-240deg); }
-                    100% { transform: translate(0vw, 0vh) scale(1.05) rotate(-360deg); }
+                    0% { transform: translate3d(0vw, 0vh, 0) scale(1.05) rotate(0deg); }
+                    33% { transform: translate3d(-24vw, 18vh, 0) scale(0.9) rotate(-120deg); }
+                    66% { transform: translate3d(14vw, -18vh, 0) scale(1.18) rotate(-240deg); }
+                    100% { transform: translate3d(0vw, 0vh, 0) scale(1.05) rotate(-360deg); }
                 }
                 @keyframes gridScroll {
                     0% { background-position: 0px 0px; }
                     100% { background-position: 48px 48px; }
                 }
                 @keyframes revealUp {
-                    from { opacity: 0; transform: translateY(22px); }
-                    to { opacity: 1; transform: translateY(0); }
+                    from { opacity: 0; transform: translate3d(0, 22px, 0); }
+                    to { opacity: 1; transform: translate3d(0, 0, 0); }
                 }
                 @keyframes borderFlow {
                     0%, 100% { background-position: 0% 50%; }
@@ -93,9 +105,11 @@ const UserDashboard = () => {
                 }
                 .animate-orbit-1 {
                     animation: orbitOne 22s ease-in-out infinite;
+                    will-change: transform;
                 }
                 .animate-orbit-2 {
                     animation: orbitTwo 26s ease-in-out infinite;
+                    will-change: transform;
                 }
                 .animate-grid-scroll {
                     animation: gridScroll 14s linear infinite;
@@ -108,13 +122,19 @@ const UserDashboard = () => {
                     background-size: 200% 200%;
                     animation: borderFlow 8s ease infinite;
                 }
+                @media (max-width: 767px) {
+                    .animate-grid-scroll,
+                    .dash-glow-border {
+                        animation: none !important;
+                    }
+                }
             `}</style>
 
             {/* Moving Live Background Behind Cards */}
             <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#06070e]">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[48px_48px] animate-grid-scroll"></div>
-                <div className="absolute top-12 left-10 w-125 h-125 rounded-full bg-linear-to-tr from-violet-600/35 via-fuchsia-500/25 to-transparent blur-[115px] animate-orbit-1"></div>
-                <div className="absolute bottom-10 right-8 w-120 h-120 rounded-full bg-linear-to-bl from-cyan-400/30 via-blue-600/25 to-transparent blur-[115px] animate-orbit-2"></div>
+                <div className="hidden sm:block absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[48px_48px] animate-grid-scroll"></div>
+                <div className="hidden sm:block absolute top-12 left-10 w-125 h-125 rounded-full bg-linear-to-tr from-violet-600/35 via-fuchsia-500/25 to-transparent blur-[115px] animate-orbit-1"></div>
+                <div className="hidden sm:block absolute bottom-10 right-8 w-120 h-120 rounded-full bg-linear-to-bl from-cyan-400/30 via-blue-600/25 to-transparent blur-[115px] animate-orbit-2"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(4,5,10,0.78)_100%)]"></div>
             </div>
 
@@ -122,7 +142,7 @@ const UserDashboard = () => {
             <div className="relative z-10 max-w-6xl w-full mx-auto mt-2 animate-reveal-up">
                 {/* Profile Glass Card */}
                 <div className="p-px rounded-3xl dash-glow-border shadow-[0_20px_65px_rgba(0,0,0,0.65)] mb-10">
-                    <div className="bg-[#090b16]/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div className="bg-[#090b16]/90 sm:bg-[#090b16]/80 sm:backdrop-blur-2xl rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                         <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
                             <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-violet-600/35 to-cyan-500/25 border border-white/20 text-white flex items-center justify-center text-3xl font-black uppercase tracking-widest shrink-0 shadow-[0_0_25px_rgba(139,92,246,0.35)]">
                                 {user?.name?.charAt(0)}
@@ -130,7 +150,7 @@ const UserDashboard = () => {
 
                             <div className="flex flex-col items-center sm:items-start">
                                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold uppercase tracking-widest text-emerald-300 mb-2">
-                                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span className="w-2 h-2 rounded-full bg-emerald-400 sm:animate-pulse"></span>
                                     User Dashboard
                                 </span>
                                 <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
@@ -171,7 +191,7 @@ const UserDashboard = () => {
                 </div>
 
                 {bookings.length === 0 ? (
-                    <div className="bg-white/5 backdrop-blur-2xl rounded-3xl p-12 text-center border border-white/15 shadow-[0_14px_45px_rgba(0,0,0,0.45)]">
+                    <div className="bg-[#0b0e1c]/90 sm:bg-white/5 sm:backdrop-blur-2xl rounded-3xl p-12 text-center border border-white/15 shadow-[0_14px_45px_rgba(0,0,0,0.45)]">
                         <div className="w-20 h-20 bg-white/6 border border-white/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
                             <FaTicketAlt className="text-violet-300 text-3xl" />
                         </div>
@@ -192,7 +212,7 @@ const UserDashboard = () => {
                             <div
                                 key={booking._id}
                                 style={{ animationDelay: `${Math.min(index * 75, 450)}ms` }}
-                                className="animate-reveal-up group bg-white/5 hover:bg-white/9 backdrop-blur-2xl rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.25)] border border-white/15 hover:border-violet-400/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+                                className="animate-reveal-up group bg-[#0b0e1c]/90 sm:bg-white/5 hover:bg-[#111529] sm:hover:bg-white/9 sm:backdrop-blur-2xl rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.25)] border border-white/15 hover:border-violet-400/50 sm:hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
                             >
                                 <div className="p-6 border-b border-white/10 grow">
                                     {booking.eventId ? (
@@ -232,7 +252,7 @@ const UserDashboard = () => {
                                                     <FaCalendarAlt className="text-violet-400 text-xs shrink-0" />
                                                     <span>
                                                         <strong className="text-slate-200">Date:</strong>{' '}
-                                                        {new Date(booking.eventId.date).toLocaleDateString()}
+                                                        {formatDate(booking.eventId.date)}
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center gap-2.5">
@@ -246,7 +266,7 @@ const UserDashboard = () => {
                                                     <FaClock className="text-cyan-400 text-xs shrink-0" />
                                                     <span>
                                                         <strong className="text-slate-200">Requested:</strong>{' '}
-                                                        {new Date(booking.bookedAt).toLocaleDateString()}
+                                                        {formatDate(booking.bookedAt || booking.createdAt)}
                                                     </span>
                                                 </div>
                                             </div>
@@ -268,7 +288,8 @@ const UserDashboard = () => {
                                                 View Event &rarr;
                                             </Link>
                                             <button
-                                                onClick={() => cancelBooking(booking._id)}
+                                                type="button"
+                                                onClick={() => setBookingToCancel(booking._id)}
                                                 className="text-rose-300 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 px-3 py-1.5 rounded-lg font-semibold text-xs transition-all flex items-center gap-1.5 cursor-pointer"
                                             >
                                                 <FaTimesCircle /> Cancel
@@ -285,6 +306,41 @@ const UserDashboard = () => {
                     </div>
                 )}
             </div>
+
+            {/* Dark Glassmorphic Cancel Confirmation Modal */}
+            {bookingToCancel && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 sm:backdrop-blur-sm">
+                    <div className="w-full max-w-md rounded-3xl bg-[#0b0e1d] border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.85)] p-6 sm:p-7 text-center animate-reveal-up">
+                        <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-rose-300 flex items-center justify-center text-2xl">
+                            <FaExclamationTriangle />
+                        </div>
+                        <h3 className="text-xl font-extrabold text-white mb-2">
+                            Cancel Booking Request?
+                        </h3>
+                        <p className="text-sm text-slate-300 mb-6 leading-relaxed">
+                            Are you sure you want to cancel this booking request? This action cannot be undone.
+                        </p>
+                        <div className="grid grid-cols-2 gap-3">
+                            <button
+                                type="button"
+                                disabled={cancelling}
+                                onClick={() => setBookingToCancel(null)}
+                                className="py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-200 bg-white/8 hover:bg-white/14 border border-white/15 transition cursor-pointer disabled:opacity-50"
+                            >
+                                Keep Booking
+                            </button>
+                            <button
+                                type="button"
+                                disabled={cancelling}
+                                onClick={confirmCancelBooking}
+                                className="py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-linear-to-r from-rose-600 to-pink-500 hover:from-rose-500 hover:to-pink-400 border border-rose-300/25 shadow-lg transition cursor-pointer disabled:opacity-50"
+                            >
+                                {cancelling ? 'Cancelling...' : 'Yes, Cancel'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

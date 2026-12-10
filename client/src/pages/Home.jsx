@@ -131,7 +131,7 @@ const Home = () => {
                 <div className="hidden sm:block absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[48px_48px] animate-grid-scroll"></div>
 
                 {/* Orbiting Glowing Aurora Orbs */}
-                <div className="absolute top-10 left-10 w-110 sm:w-130 h-110 sm:h-130 rounded-full bg-linear-to-tr from-violet-600/30 via-fuchsia-500/20 to-transparent blur-[75px] sm:blur-[110px] animate-orbit-1"></div>
+                <div className="hidden sm:block absolute top-10 left-10 w-130 h-130 rounded-full bg-linear-to-tr from-violet-600/30 via-fuchsia-500/20 to-transparent blur-[110px] animate-orbit-1"></div>
                 <div className="hidden sm:block absolute top-1/3 right-6 w-120 h-120 rounded-full bg-linear-to-bl from-cyan-400/25 via-blue-600/20 to-transparent blur-[110px] animate-orbit-2"></div>
 
                 {/* Sweeping Diagonal Light Beam (Desktop only for smooth mobile FPS) */}
@@ -141,18 +141,18 @@ const Home = () => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(4,5,10,0.8)_100%)]"></div>
             </div>
 
-            {/* Foreground Content */}
+            {/* Foreground Content (sits cleanly over the moving background) */}
             <div className="relative z-10 flex flex-col grow">
                 {/* Hero Section */}
-                <div className="relative rounded-3xl overflow-hidden mb-14 shadow-[0_20px_70px_rgba(124,58,237,0.22)] border border-white/15 backdrop-blur-md sm:backdrop-blur-xl">
+                <div className="relative rounded-3xl overflow-hidden mb-14 shadow-[0_20px_70px_rgba(124,58,237,0.22)] border border-white/15 bg-[#090b16]/85 sm:bg-transparent sm:backdrop-blur-xl">
                     <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center animate-hero-pan"></div>
                     <div className="absolute inset-0 bg-linear-to-br from-[#090a14]/85 via-[#120d26]/75 to-[#07141d]/85"></div>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(139,92,246,0.28),transparent_60%)]"></div>
 
                     <div className="relative p-8 sm:p-12 md:p-20 text-center flex flex-col items-center z-10">
-                        <span className="animate-reveal-1 inline-flex items-center gap-2.5 bg-white/10 text-white backdrop-blur-md sm:backdrop-blur-xl px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-6 border border-white/20 shadow-[0_0_25px_rgba(167,139,250,0.3)]">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+                        <span className="animate-reveal-1 inline-flex items-center gap-2.5 bg-white/10 text-white sm:backdrop-blur-xl px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-6 border border-white/20 shadow-[0_0_25px_rgba(167,139,250,0.3)]">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 sm:animate-ping"></span>
+                            <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
                             Welcome to Eventhere
                         </span>
 
@@ -168,14 +168,14 @@ const Home = () => {
                             Discover the best tech conferences, late-night music festivals, and hands-on workshops happening directly in your area. Secure your spot today.
                         </p>
 
-                        {/* Frosted Search Bar */}
+                        {/* Frosted Transparent Search Bar */}
                         <div className="animate-reveal-4 w-full max-w-2xl mx-auto relative flex items-center group">
                             <div className="hidden sm:block absolute -inset-1 rounded-full bg-linear-to-r from-violet-500 via-fuchsia-500 to-cyan-400 blur-md opacity-40 group-focus-within:opacity-90 transition-opacity duration-500"></div>
                             <FaSearch className="absolute left-6 z-10 text-slate-300 text-xl group-focus-within:text-cyan-300 group-focus-within:scale-110 transition-all duration-300" />
                             <input
                                 type="text"
                                 placeholder="Search events by title..."
-                                className="relative w-full pl-16 pr-6 py-4 sm:py-5 rounded-full text-base sm:text-lg text-white bg-white/10 backdrop-blur-md sm:backdrop-blur-2xl border border-white/25 focus:border-cyan-300/70 focus:bg-white/15 focus:outline-none transition-all duration-300 placeholder-slate-300/70 font-medium shadow-2xl"
+                                className="relative w-full pl-16 pr-6 py-4 sm:py-5 rounded-full text-base sm:text-lg text-white bg-[#0d1020]/90 sm:bg-white/10 sm:backdrop-blur-2xl border border-white/25 focus:border-cyan-300/70 focus:bg-white/15 focus:outline-none transition-all duration-300 placeholder-slate-300/70 font-medium shadow-2xl"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                             />
@@ -183,9 +183,9 @@ const Home = () => {
                     </div>
                 </div>
 
-                {/* Why Choose Us / Glass Features Row */}
+                {/* Why Choose Us / Transparent Glass Features Row */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 px-2">
-                    <div className="group relative bg-white/5 hover:bg-white/10 backdrop-blur-md sm:backdrop-blur-2xl p-8 rounded-2xl border border-white/15 hover:border-violet-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col items-center text-center hover:-translate-y-2 transition-all duration-300">
+                    <div className="group relative bg-[#0b0e1c]/88 sm:bg-white/5 hover:bg-[#111529] sm:hover:bg-white/10 sm:backdrop-blur-2xl p-8 rounded-2xl border border-white/15 hover:border-violet-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col items-center text-center hover:-translate-y-2 transition-all duration-300">
                         <div className="w-16 h-16 bg-linear-to-br from-violet-500/30 to-fuchsia-500/20 border border-violet-400/30 text-violet-300 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-[0_0_25px_rgba(139,92,246,0.25)] group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
                             <FaRegClock />
                         </div>
@@ -195,7 +195,7 @@ const Home = () => {
                         </p>
                     </div>
 
-                    <div className="group relative bg-white/5 hover:bg-white/10 backdrop-blur-md sm:backdrop-blur-2xl p-8 rounded-2xl border border-white/15 hover:border-cyan-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col items-center text-center hover:-translate-y-2 transition-all duration-300">
+                    <div className="group relative bg-[#0b0e1c]/88 sm:bg-white/5 hover:bg-[#111529] sm:hover:bg-white/10 sm:backdrop-blur-2xl p-8 rounded-2xl border border-white/15 hover:border-cyan-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col items-center text-center hover:-translate-y-2 transition-all duration-300">
                         <div className="w-16 h-16 bg-linear-to-br from-cyan-500/30 to-blue-500/20 border border-cyan-400/30 text-cyan-300 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-[0_0_25px_rgba(34,211,238,0.25)] group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                             <FaTicketAlt />
                         </div>
@@ -205,7 +205,7 @@ const Home = () => {
                         </p>
                     </div>
 
-                    <div className="group relative bg-white/5 hover:bg-white/10 backdrop-blur-md sm:backdrop-blur-2xl p-8 rounded-2xl border border-white/15 hover:border-emerald-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col items-center text-center hover:-translate-y-2 transition-all duration-300">
+                    <div className="group relative bg-[#0b0e1c]/88 sm:bg-white/5 hover:bg-[#111529] sm:hover:bg-white/10 sm:backdrop-blur-2xl p-8 rounded-2xl border border-white/15 hover:border-emerald-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col items-center text-center hover:-translate-y-2 transition-all duration-300">
                         <div className="w-16 h-16 bg-linear-to-br from-emerald-500/30 to-teal-500/20 border border-emerald-400/30 text-emerald-300 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-[0_0_25px_rgba(52,211,153,0.25)] group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
                             <FaShieldAlt />
                         </div>
@@ -222,7 +222,7 @@ const Home = () => {
                         <span className="w-1.5 h-8 rounded-full bg-linear-to-b from-violet-400 to-cyan-400"></span>
                         <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Upcoming Events</h2>
                     </div>
-                    <div className="bg-white/8 backdrop-blur-md sm:backdrop-blur-xl text-cyan-200 px-4 py-1.5 rounded-full text-sm font-semibold border border-white/15 shadow-inner">
+                    <div className="bg-[#0d1020]/90 sm:bg-white/8 sm:backdrop-blur-xl text-cyan-200 px-4 py-1.5 rounded-full text-sm font-semibold border border-white/15 shadow-inner">
                         {events.length} results found
                     </div>
                 </div>
@@ -232,7 +232,7 @@ const Home = () => {
                         {[1, 2, 3].map((n) => (
                             <div
                                 key={n}
-                                className="h-96 rounded-2xl bg-white/5 backdrop-blur-md sm:backdrop-blur-2xl border border-white/15 p-6 animate-pulse flex flex-col justify-between"
+                                className="h-96 rounded-2xl bg-[#0b0e1c]/88 sm:bg-white/5 sm:backdrop-blur-2xl border border-white/15 p-6 animate-pulse flex flex-col justify-between"
                             >
                                 <div className="h-44 rounded-xl bg-white/10"></div>
                                 <div className="space-y-3">
@@ -245,7 +245,7 @@ const Home = () => {
                         ))}
                     </div>
                 ) : events.length === 0 ? (
-                    <div className="text-center py-20 text-xl text-slate-200 bg-white/5 backdrop-blur-md sm:backdrop-blur-2xl rounded-2xl border border-dashed border-white/20">
+                    <div className="text-center py-20 text-xl text-slate-200 bg-[#0b0e1c]/88 sm:bg-white/5 sm:backdrop-blur-2xl rounded-2xl border border-dashed border-white/20">
                         No events found matching your search.
                     </div>
                 ) : (
@@ -258,7 +258,7 @@ const Home = () => {
                                 <div
                                     key={event._id}
                                     style={{ animationDelay: `${Math.min(index * 75, 450)}ms` }}
-                                    className="animate-reveal-1 group relative bg-white/6 hover:bg-white/11 backdrop-blur-md sm:backdrop-blur-2xl rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.3)] border border-white/15 hover:border-violet-400/50 hover:-translate-y-2 transition-all duration-300 flex flex-col"
+                                    className="animate-reveal-1 group relative bg-[#0b0e1c]/90 sm:bg-white/6 hover:bg-[#111529] sm:hover:bg-white/11 sm:backdrop-blur-2xl rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.3)] border border-white/15 hover:border-violet-400/50 hover:-translate-y-2 transition-all duration-300 flex flex-col"
                                 >
                                     <div className="h-52 bg-slate-900/60 overflow-hidden relative">
                                         {showImage ? (
@@ -277,7 +277,7 @@ const Home = () => {
                                         <div className="absolute inset-0 bg-linear-to-t from-[#090b16]/90 via-transparent to-transparent"></div>
 
                                         {/* Price Pill */}
-                                        <div className="absolute top-4 right-4 bg-black/55 backdrop-blur-md sm:backdrop-blur-xl px-3.5 py-1 rounded-full text-sm font-extrabold shadow-lg border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                                        <div className="absolute top-4 right-4 bg-black/75 sm:bg-black/55 sm:backdrop-blur-xl px-3.5 py-1 rounded-full text-sm font-extrabold shadow-lg border border-white/20 group-hover:scale-105 transition-transform duration-300">
                                             {event.ticketPrice === 0 ? (
                                                 <span className="text-emerald-400">FREE</span>
                                             ) : (
@@ -286,7 +286,7 @@ const Home = () => {
                                         </div>
 
                                         {/* Category Glass Tag */}
-                                        <div className="absolute bottom-3 left-4 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-cyan-200 uppercase tracking-wider border border-white/20">
+                                        <div className="absolute bottom-3 left-4 bg-black/65 sm:bg-white/15 sm:backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-cyan-200 uppercase tracking-wider border border-white/20">
                                             {event.category}
                                         </div>
                                     </div>
@@ -343,7 +343,7 @@ const Home = () => {
 
                 {/* Glassmorphic Footer Section */}
                 <footer className="mt-20 pt-12 pb-8 border-t border-white/15 text-center">
-                    <div className="inline-flex justify-center items-center gap-2.5 mb-4 px-5 py-2 rounded-full bg-white/6 backdrop-blur-md sm:backdrop-blur-xl border border-white/15 group">
+                    <div className="inline-flex justify-center items-center gap-2.5 mb-4 px-5 py-2 rounded-full bg-[#0b0e1c]/88 sm:bg-white/6 sm:backdrop-blur-xl border border-white/15 group">
                         <FaTicketAlt className="text-violet-400 text-xl group-hover:-rotate-12 transition-transform duration-300" />
                         <span className="text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-white to-slate-300">
                             Eventhere
@@ -362,7 +362,3 @@ const Home = () => {
 };
 
 export default Home;
-
-
-
-

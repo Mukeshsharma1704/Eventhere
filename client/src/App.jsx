@@ -15,9 +15,9 @@ import ContactUs from './pages/ContactUs';
 function App() {
   return (
     <Router>
-      <div className="min-h-screen text-slate-100 selection:bg-violet-500 selection:text-white">
+      <div className="min-h-screen bg-[#06070e] text-slate-100 selection:bg-violet-500 selection:text-white">
         <Navbar />
-        <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />

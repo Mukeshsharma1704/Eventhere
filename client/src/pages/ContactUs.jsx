@@ -71,14 +71,14 @@ const ContactUs = () => {
 
             {/* Ambient Moving Aurora Background */}
             <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#06070e]">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:48px_48px] animate-grid-scroll"></div>
-                <div className="absolute top-12 left-10 w-[500px] h-[500px] rounded-full bg-linear-to-tr from-violet-600/35 via-fuchsia-500/25 to-transparent blur-[115px] animate-orbit-1"></div>
-                <div className="absolute bottom-10 right-8 w-[480px] h-[480px] rounded-full bg-linear-to-bl from-cyan-400/30 via-blue-600/25 to-transparent blur-[115px] animate-orbit-2"></div>
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[48px_48px] animate-grid-scroll"></div>
+                <div className="absolute top-12 left-10 w-125 h-125 rounded-full bg-linear-to-tr from-violet-600/35 via-fuchsia-500/25 to-transparent blur-[115px] animate-orbit-1"></div>
+                <div className="absolute bottom-10 right-8 w-120 h-120 rounded-full bg-linear-to-bl from-cyan-400/30 via-blue-600/25 to-transparent blur-[115px] animate-orbit-2"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(4,5,10,0.78)_100%)]"></div>
             </div>
 
             {/* Split-Screen Glass Container */}
-            <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white/[0.04] backdrop-blur-2xl border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.8)] animate-reveal-up">
+            <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white/4 backdrop-blur-2xl border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.8)] animate-reveal-up">
                 {/* Left Info Panel (5 cols) */}
                 <div className="lg:col-span-5 relative p-8 sm:p-10 flex flex-col justify-between bg-linear-to-br from-indigo-950/80 via-[#0d1024]/90 to-cyan-950/50 border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
                     <div className="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-cyan-400/20 blur-3xl"></div>
@@ -98,7 +98,7 @@ const ContactUs = () => {
                         </p>
 
                         <div className="space-y-4">
-                            <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                            <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/6 border border-white/10">
                                 <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center shrink-0">
                                     <FaEnvelope />
                                 </div>
@@ -108,7 +108,7 @@ const ContactUs = () => {
                                 </div>
                             </div>
 
-                            <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                            <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/6 border border-white/10">
                                 <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center shrink-0">
                                     <FaPhoneAlt />
                                 </div>
@@ -118,7 +118,7 @@ const ContactUs = () => {
                                 </div>
                             </div>
 
-                            <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                            <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/6 border border-white/10">
                                 <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
                                     <FaMapMarkerAlt />
                                 </div>
@@ -174,7 +174,7 @@ const ContactUs = () => {
                                         placeholder="Mukesh Sharma"
                                         value={formData.name}
                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/70 focus:bg-white/[0.09] transition"
+                                        className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/70 focus:bg-white/9 transition"
                                     />
                                 </div>
                             </div>
@@ -191,7 +191,7 @@ const ContactUs = () => {
                                         placeholder="you@example.com"
                                         value={formData.email}
                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                        className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400/70 focus:bg-white/[0.09] transition"
+                                        className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400/70 focus:bg-white/9 transition"
                                     />
                                 </div>
                             </div>
@@ -209,7 +209,7 @@ const ContactUs = () => {
                                     placeholder="Booking inquiry, event partnership, or support"
                                     value={formData.subject}
                                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                    className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/70 focus:bg-white/[0.09] transition"
+                                    className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/70 focus:bg-white/9 transition"
                                 />
                             </div>
                         </div>
@@ -224,7 +224,7 @@ const ContactUs = () => {
                                 placeholder="Write your message here..."
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                className="w-full p-4 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400/70 focus:bg-white/[0.09] transition resize-none"
+                                className="w-full p-4 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400/70 focus:bg-white/9 transition resize-none"
                             />
                         </div>
 

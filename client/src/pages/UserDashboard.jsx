@@ -28,7 +28,7 @@ const UserDashboard = () => {
 
     const fetchBookings = async () => {
         try {
-            const { data } = await api.get('/bookings/my');
+            const { data } = await api.get('/booking/my');
             setBookings(Array.isArray(data) ? data : []);
         } catch (error) {
             console.error('Error fetching bookings', error);
@@ -40,7 +40,7 @@ const UserDashboard = () => {
     const cancelBooking = async (id) => {
         if (window.confirm('Are you sure you want to cancel this booking request?')) {
             try {
-                await api.delete(`/bookings/${id}`);
+                await api.delete(`/booking/${id}`);
                 fetchBookings();
             } catch (error) {
                 alert(error.response?.data?.message || 'Error cancelling booking');
